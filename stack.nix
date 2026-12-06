@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 
 # Stirling-PDF from nixpkgs' module.
 #
@@ -7,8 +7,8 @@
 # (login, OAuth2/OIDC sign-in, user accounts) under an unfree license, so
 # no cache holds it and every host would compile it from source. This stack
 # uses the free build: no login and no database. The files it writes to
-# /var/lib/private/stirling-pdf (a generated settings file, logs) are made
-# again at start, so the stack has nothing to back up.
+# /var/lib/private/stirling-pdf (a generated settings file, logs, empty
+# pipeline folders) are made again at start, so it has nothing to back up.
 
 {
   services.stirling-pdf = {
@@ -20,6 +20,19 @@
       SERVER_PORT = 8080;
       # No usage reports, and no first-start question about them.
       SYSTEM_ENABLEANALYTICS = false;
+      # OCR's language files. Stirling-PDF looks in
+      # /usr/share/tesseract-ocr/5/tessdata unless told otherwise.
+      TESSDATA_PREFIX = "${pkgs.tesseract}/share/tessdata";
+      # Office files go to PDF through unoconvert when it exists, and
+      # LibreOffice's soffice when that fails. nixpkgs has no unoconvert, and
+      # a command named unoconvert first waits 15 s for a unoserver, so this
+      # one fails at once and soffice does the work.
+      SYSTEM_CUSTOMPATHS_OPERATIONS_UNOCONVERT = "${pkgs.coreutils}/bin/false";
     };
   };
+
+  # The module's ProcSubset=pid hides /proc/version and the like, and
+  # LibreOffice then exits with "/proc not mounted", which breaks every
+  # conversion from Office files.
+  systemd.services.stirling-pdf.serviceConfig.ProcSubset = lib.mkForce "all";
 }
