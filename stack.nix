@@ -36,14 +36,13 @@
   # /proc/version and the like, and LibreOffice exits with "/proc not
   # mounted".
   #
-  # Its system call filter also denies @chown, and LibreOffice chowns the
-  # files of its profile, so the kernel kills it (exit code 159). The filter
-  # is the module's, less @chown. The service still runs as its own dynamic
-  # user with no capabilities, so it can only chown its own files.
+  # Its system call filter also denies @chown (directly and through
+  # @privileged), and LibreOffice chowns the files of its profile, so the
+  # kernel kills it (exit code 159). The service still runs as its own
+  # dynamic user with no capabilities, so it can only chown its own files.
   systemd.services.stirling-pdf.serviceConfig = {
     ProcSubset = lib.mkForce "all";
-    SystemCallFilter = lib.mkForce [
-      "~@cpu-emulation @debug @keyring @mount @obsolete @privileged @clock @setuid"
-    ];
+    # After the module's deny list, this takes @chown back off it.
+    SystemCallFilter = lib.mkAfter [ "@chown" ];
   };
 }
