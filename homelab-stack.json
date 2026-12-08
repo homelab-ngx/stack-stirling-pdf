@@ -1,9 +1,18 @@
 {
   "$schema": "https://homelab-ngx.com/schema/stack-1.json",
-  "version": "1.0",
+  "version": "1.1",
   "name": "stirling-pdf",
+  "description": "Stirling-PDF web app for editing, converting and OCRing PDF files.",
   "nixpkgs": "nixos-unstable",
-  "services": [{ "unit": "stirling-pdf.service", "package": "config.services.stirling-pdf.package" }],
+  "services": [
+    {
+      "unit": "stirling-pdf.service",
+      "label": "Stirling-PDF",
+      "description": "Self-hosted web app for editing, merging, splitting, converting and OCRing PDFs.",
+      "upstream": "https://www.stirlingpdf.com",
+      "package": "config.services.stirling-pdf.package"
+    }
+  ],
   "grants": {
     "routes": [{ "host": "pdf", "port": 8080, "max_body": "2000MB" }]
   },
