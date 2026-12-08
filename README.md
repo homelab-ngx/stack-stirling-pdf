@@ -61,6 +61,12 @@ The names are in Stirling-PDF's
 <!-- manifest:start -->
 <!-- Made from homelab-stack.json. Change the manifest, not these lines. -->
 
+Stirling-PDF web app for editing, converting and OCRing PDF files.
+
+## Services
+
+- [Stirling-PDF](https://www.stirlingpdf.com) (`stirling-pdf.service`): Self-hosted web app for editing, merging, splitting, converting and OCRing PDFs.
+
 ## Grants
 
 You approve each of these before the stack starts.
@@ -74,7 +80,7 @@ An update is kept when all of this holds, and rolled back when it does not.
 - `stirling-pdf.service` is active.
 - Port 8080 answers at `/api/v1/info/status`.
 
-Manifest version 1.0, built with nixpkgs `nixos-unstable`. Runs on [homelab-ngx](https://github.com/homelab-ngx/homelab-ngx).
+Manifest version 1.1, built with nixpkgs `nixos-unstable`. Runs on [homelab-ngx](https://github.com/homelab-ngx/homelab-ngx).
 
 <!-- manifest:end -->
 
